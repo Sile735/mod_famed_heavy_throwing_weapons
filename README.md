@@ -16,6 +16,10 @@ better accuracy and less fatigue per throw. Each carries a famed name and comes 
 | **Famed Heavy Throwing Axes** | blood-dipped, bone-hafted, feathered | the famed barbarian weapons | 2100 |
 | **Famed Spiked Bolas** | iron balls (three smooth weights), caged stones (two), nailed (four) | the famed goblin weapons ("Cruel Tanglers", ...) | 1400 |
 
+**Every famed throwing weapon carries 1 more ammo than its plain bundle**: these three and the base game's Famed
+Javelins and Famed Throwing Axes alike (and those of other mods). The random ammo bonus, when rolled, comes on top.
+Famed throwing weapons already in your campaign keep the ammo they have.
+
 An empty bundle looks like the plain one's empty bag, as the base game's famed throwing weapons do.
 
 ## Where to find them
@@ -42,6 +46,10 @@ The art is a placeholder. The iron balls look of the Famed Spiked Bolas is the a
 **More Weapon Skins** mod (`mod_more_weapon_skins`), with the famed glow added; credit for that art goes to its author.
 
 ## Changelog
+
+### 0.2.0
+- Every famed throwing weapon, including the base game's Famed Javelins and Famed Throwing Axes, carries 1 more ammo
+  than its plain bundle, on top of its random bonuses.
 
 ### 0.1.0
 - First version: Famed Heavy Javelins, Famed Heavy Throwing Axes and Famed Spiked Bolas, three looks each.

@@ -7,12 +7,13 @@
 //   bag of a goblin champion who carries bolas
 // They are not added to the game's general famed weapon lists, so they turn up nowhere else. With Camps and Artifacts,
 // its barbarian Sacred Grove and goblin Warrens count as barbarian and goblin camps.
+// Every famed throwing weapon also carries 1 more ammo than its plain bundle, on top of its random famed bonuses.
 // Needs only Modern Hooks; works with or without MSU, Modular Vanilla and Reforged.
 
 ::FamedThrowing <- {
 	ID = "mod_famed_heavy_throwing_weapons",
 	Name = "Famed Heavy Throwing Weapons",
-	Version = "0.1.0",
+	Version = "0.2.0",
 
 	HeavyJavelins = "weapons/named/named_heavy_javelin",
 	HeavyThrowingAxes = "weapons/named/named_heavy_throwing_axe",
@@ -31,6 +32,10 @@
 	// Goblin champions always get a famed sword, pike or spear; when such a champion carries bolas, this is the chance
 	// that the bolas are famed too.
 	ChampionBolasChance = 10,
+
+	// Every famed throwing weapon (the base game's Famed Javelins and Famed Throwing Axes, this mod's three and any other
+	// mod's) carries this much more ammo than its plain bundle, before its random famed bonuses (one of which can add 1-3).
+	FamedExtraAmmo = 1,
 
 	// Barbarian camps, sanctuaries and shelters; goblin camps, cities, hideouts, outposts, ruins and settlements
 	BarbarianLocations = [
@@ -82,7 +87,29 @@
 }
 
 // Load after MSU and Reforged when they are installed (ignored when they are not)
-::FamedThrowing.HooksMod.queue([">mod_msu", ">mod_reforged"], function() {
+// (and after Background Bonuses, which notes a famed weapon's values before its famed roll: the extra ammo below is part
+// of the bundle's own numbers, not of that roll)
+::FamedThrowing.HooksMod.queue([">mod_msu", ">mod_reforged", ">backgroundBonuses"], function() {
+
+	// ------------------------------------------------------------ extra ammo on every famed throwing weapon
+
+	// randomizeValues rolls a famed item's bonuses once, when it is made (with Modular Vanilla, right after the plain
+	// bundle's numbers are copied over), and the result is saved with the item. Adding the ammo just before that roll
+	// gives the extra round to every famed throwing weapon made from now on, and lets the roll's own ammo bonus come on
+	// top of it. Famed throwing weapons already in a campaign keep the ammo they were made with.
+	// Throwing weapons are told apart by their categories text ("Throwing Weapon, One-Handed"), which every throwing
+	// weapon sets itself; anything with ammo but no such category (e.g. a firelance) is left alone.
+	::FamedThrowing.HooksMod.hook("scripts/items/weapons/named/named_weapon", function(q) {
+		q.randomizeValues = @(__original) function()
+		{
+			if (this.m.AmmoMax > 0 && this.m.Categories.find("Throwing") != null)
+			{
+				this.m.AmmoMax += ::FamedThrowing.FamedExtraAmmo;
+				this.m.Ammo = this.m.AmmoMax;
+			}
+			return __original();
+		}
+	});
 
 	// ------------------------------------------------------------ camps
 
