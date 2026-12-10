@@ -28,6 +28,21 @@ function Get-AverageColour([string]$file)
 	return "FF{0:X2}{1:X2}{2:X2}" -f [int]($r / $w), [int]($g / $w), [int]($bl / $w)
 }
 
+# Famed orc two-handers: drawn on a canvas grown past the vanilla sprite's frame where the famed look is bigger, so each
+# sprite is placed by the vanilla frame's left/top moved out by that growth (logged per sprite when the art was made);
+# right/bottom follow from the image size. Each also has a _bloodied version, placed the same.
+# prefix -> vanilla left, top; then per look 1..3 the growth on the left and top
+$orcBounds = [ordered]@{
+	"icon_named_orc_weapon_01_0"   = @(-65, -53, @(0, 0), @(0, 0), @(11, 9))	# vanilla icon_orc_weapon_01 (Man Splitter)
+	"icon_named_orc_weapon_05_0"   = @(-32, -69, @(0, 0), @(0, 0), @(8, 6))	# vanilla icon_orc_weapon_05 (Berserk Chain)
+	"icon_named_rf_orc_mace_2h_0"  = @(-69, -61, @(6, 0), @(0, 0), @(4, 0))	# Reforged icon_rf_orc_mace_2h_01 (Skull Crusher)
+}
+
+function Get-Size([string]$file)
+{
+	$b = [System.Drawing.Bitmap]::FromFile($file); $s = @($b.Width, $b.Height); $b.Dispose(); return $s
+}
+
 $lines = @('<brush name="gfx/famed_throwing_weapons.png" version="17">')
 foreach ($prefix in $bounds.Keys)
 {
@@ -37,6 +52,23 @@ foreach ($prefix in $bounds.Keys)
 		$id = "$prefix$n"
 		$ic = Get-AverageColour (Join-Path $dir "icons\$id.png")
 		$lines += "`t<sprite id=`"$id`" offsetY=`"35`" ic=`"$ic`" width=`"130`" height=`"142`" img=`"icons\$id.png`" left=`"$($bd[0])`" right=`"$($bd[1])`" top=`"$($bd[2])`" bottom=`"$($bd[3])`" />"
+	}
+}
+foreach ($prefix in $orcBounds.Keys)
+{
+	$bd = $orcBounds[$prefix]
+	for ($n = 1; $n -le 3; $n++)
+	{
+		$grow = $bd[1 + $n]
+		foreach ($suffix in @("", "_bloodied"))
+		{
+			$id = "$prefix$n$suffix"
+			$file = Join-Path $dir "icons\$id.png"
+			$size = Get-Size $file
+			$ic = Get-AverageColour $file
+			$l = $bd[0] - $grow[0]; $t = $bd[1] - $grow[1]
+			$lines += "`t<sprite id=`"$id`" offsetY=`"35`" ic=`"$ic`" width=`"$([Math]::Max(130, 2 * [Math]::Max([Math]::Abs($l), [Math]::Abs($l + $size[0])) + 10))`" height=`"142`" img=`"icons\$id.png`" left=`"$l`" right=`"$($l + $size[0])`" top=`"$t`" bottom=`"$($t + $size[1])`" />"
+		}
 	}
 }
 $lines += '</brush>'

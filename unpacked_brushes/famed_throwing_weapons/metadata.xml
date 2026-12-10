@@ -8,4 +8,22 @@
 	<sprite id="icon_named_goblin_weapon_07_01" offsetY="35" ic="FF3E3931" width="130" height="142" img="icons\icon_named_goblin_weapon_07_01.png" left="10" right="50" top="-60" bottom="-2" />
 	<sprite id="icon_named_goblin_weapon_07_02" offsetY="35" ic="FF2D2923" width="130" height="142" img="icons\icon_named_goblin_weapon_07_02.png" left="10" right="50" top="-60" bottom="-2" />
 	<sprite id="icon_named_goblin_weapon_07_03" offsetY="35" ic="FF312C26" width="130" height="142" img="icons\icon_named_goblin_weapon_07_03.png" left="10" right="50" top="-60" bottom="-2" />
+	<sprite id="icon_named_orc_weapon_01_01" offsetY="35" ic="FF3A302C" width="140" height="142" img="icons\icon_named_orc_weapon_01_01.png" left="-65" right="23" top="-53" bottom="57" />
+	<sprite id="icon_named_orc_weapon_01_01_bloodied" offsetY="35" ic="FF362B26" width="140" height="142" img="icons\icon_named_orc_weapon_01_01_bloodied.png" left="-65" right="23" top="-53" bottom="57" />
+	<sprite id="icon_named_orc_weapon_01_02" offsetY="35" ic="FF312824" width="140" height="142" img="icons\icon_named_orc_weapon_01_02.png" left="-65" right="24" top="-53" bottom="56" />
+	<sprite id="icon_named_orc_weapon_01_02_bloodied" offsetY="35" ic="FF2E2320" width="140" height="142" img="icons\icon_named_orc_weapon_01_02_bloodied.png" left="-65" right="24" top="-53" bottom="56" />
+	<sprite id="icon_named_orc_weapon_01_03" offsetY="35" ic="FF3A312B" width="162" height="142" img="icons\icon_named_orc_weapon_01_03.png" left="-76" right="24" top="-62" bottom="59" />
+	<sprite id="icon_named_orc_weapon_01_03_bloodied" offsetY="35" ic="FF39302A" width="162" height="142" img="icons\icon_named_orc_weapon_01_03_bloodied.png" left="-76" right="24" top="-62" bottom="59" />
+	<sprite id="icon_named_orc_weapon_05_01" offsetY="35" ic="FF2D2520" width="162" height="142" img="icons\icon_named_orc_weapon_05_01.png" left="-32" right="76" top="-69" bottom="23" />
+	<sprite id="icon_named_orc_weapon_05_01_bloodied" offsetY="35" ic="FF2C231E" width="162" height="142" img="icons\icon_named_orc_weapon_05_01_bloodied.png" left="-32" right="76" top="-69" bottom="23" />
+	<sprite id="icon_named_orc_weapon_05_02" offsetY="35" ic="FF2C241F" width="180" height="142" img="icons\icon_named_orc_weapon_05_02.png" left="-32" right="85" top="-69" bottom="26" />
+	<sprite id="icon_named_orc_weapon_05_02_bloodied" offsetY="35" ic="FF2B221E" width="180" height="142" img="icons\icon_named_orc_weapon_05_02_bloodied.png" left="-32" right="85" top="-69" bottom="26" />
+	<sprite id="icon_named_orc_weapon_05_03" offsetY="35" ic="FF29231D" width="194" height="142" img="icons\icon_named_orc_weapon_05_03.png" left="-40" right="92" top="-75" bottom="25" />
+	<sprite id="icon_named_orc_weapon_05_03_bloodied" offsetY="35" ic="FF28201B" width="194" height="142" img="icons\icon_named_orc_weapon_05_03_bloodied.png" left="-40" right="92" top="-75" bottom="25" />
+	<sprite id="icon_named_rf_orc_mace_2h_01" offsetY="35" ic="FF352B26" width="160" height="142" img="icons\icon_named_rf_orc_mace_2h_01.png" left="-75" right="32" top="-61" bottom="54" />
+	<sprite id="icon_named_rf_orc_mace_2h_01_bloodied" offsetY="35" ic="FF342924" width="160" height="142" img="icons\icon_named_rf_orc_mace_2h_01_bloodied.png" left="-75" right="32" top="-61" bottom="54" />
+	<sprite id="icon_named_rf_orc_mace_2h_02" offsetY="35" ic="FF3A2B22" width="148" height="142" img="icons\icon_named_rf_orc_mace_2h_02.png" left="-69" right="37" top="-61" bottom="60" />
+	<sprite id="icon_named_rf_orc_mace_2h_02_bloodied" offsetY="35" ic="FF392920" width="148" height="142" img="icons\icon_named_rf_orc_mace_2h_02_bloodied.png" left="-69" right="37" top="-61" bottom="60" />
+	<sprite id="icon_named_rf_orc_mace_2h_03" offsetY="35" ic="FF3F322B" width="156" height="142" img="icons\icon_named_rf_orc_mace_2h_03.png" left="-73" right="42" top="-61" bottom="60" />
+	<sprite id="icon_named_rf_orc_mace_2h_03_bloodied" offsetY="35" ic="FF3D2E27" width="156" height="142" img="icons\icon_named_rf_orc_mace_2h_03_bloodied.png" left="-73" right="42" top="-61" bottom="60" />
 </brush>

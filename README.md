@@ -4,6 +4,10 @@ The northern tribes and the goblins throw famed weapons too. This mod adds famed
 the base game never made famed: the **Bundle of Heavy Javelins**, the **Bundle of Heavy Throwing Axes** and the
 **Bundle of Spiked Bolas**.
 
+The orcs get theirs too: famed versions of their great two-handers, the **Man Splitter**, the **Berserk Chain** and
+(with Reforged) the **Skull Crusher**, carried by warlord champions and hoarded in orc camps like the famed orc axe and
+cleaver of the base game.
+
 ## The weapons
 
 Each is the plain bundle with the usual famed improvements: like the Famed Javelins and Famed Throwing Axes of the base
@@ -22,6 +26,19 @@ Famed throwing weapons already in your campaign keep the ammo they have.
 
 An empty bundle looks like the plain one's empty bag, as the base game's famed throwing weapons do.
 
+### Famed orc two-handers
+
+Each is the plain orc weapon, with its numbers and its skills, plus two random famed improvements rolled exactly as on
+any other famed weapon (Famed Greataxe, Famed Two-Handed Flail, ...). Too heavy for the average human, like the plain ones.
+
+| Weapon | Plain version | Named like | Value |
+|---|---|---|---|
+| **Famed Man Splitter** | Man Splitter (orc two-handed axe) | famed axes | 3300 |
+| **Famed Berserk Chain** | Berserk Chain (orc two-handed flail) | famed two-handed flails | 2900 |
+| **Famed Skull Crusher** (Reforged only) | Skull Crusher (Reforged's orc two-handed mace) | famed two-handed maces | 3300 |
+
+Each comes in one of three looks.
+
 ## Where to find them
 
 - **Famed Heavy Javelins** and **Famed Heavy Throwing Axes**
@@ -31,6 +48,11 @@ An empty bundle looks like the plain one's empty bag, as the base game's famed t
 - **Famed Spiked Bolas**
   - Goblin camps, cities, hideouts, outposts, ruins and settlements, among the famed weapons kept there.
   - Goblin champions who carry bolas: 1 in 10 carry famed ones.
+- **Famed Man Splitter**, **Famed Berserk Chain** and **Famed Skull Crusher**
+  - Orc camps, caves, fortresses, hideouts, ruins and settlements: they join the famed orc axe and cleaver among the
+    famed weapons kept there, each just as likely as those.
+  - Orc warlord champions: half of them carry a famed weapon (the other half a famed shield), as in the base game; half
+    of those now swing a famed two-hander instead of a famed axe or cleaver (Man Splitter twice as often as the others).
 
 They turn up nowhere else: not in other camps, contract rewards, weaponsmiths or southern shops.
 
@@ -38,14 +60,20 @@ They turn up nowhere else: not in other camps, contract rewards, weaponsmiths or
 
 Requires **Modern Hooks**. Works with or without MSU, Modular Vanilla and Reforged. With Modular Vanilla the famed
 bundles take their numbers and their throw from the plain bundles, so changes other mods make to those (Reforged: no
-Reach, the heavy throws cost 1 more fatigue) carry over to the famed ones.
+Reach, the heavy throws cost 1 more fatigue) carry over to the famed ones. The same goes for the orc two-handers (Reforged: Reach 5, and a
+Berserk Chain dealing 60-110 damage).
 
 Safe to add to an existing savegame. Not safe to remove once one of these famed weapons exists in your campaign.
 
-The art is a placeholder. The iron balls look of the Famed Spiked Bolas is the alternate Spiked Bolas skin from the
+The famed orc two-handers are drawn from paintings by the mod's author. The throwing weapons' art is a placeholder.
+The iron balls look of the Famed Spiked Bolas is the alternate Spiked Bolas skin from the
 **More Weapon Skins** mod (`mod_more_weapon_skins`), with the famed glow added; credit for that art goes to its author.
 
 ## Changelog
+
+### 0.3.0
+- Famed Man Splitter, Famed Berserk Chain and (with Reforged) Famed Skull Crusher: the orcs' two-handers, three looks
+  each, found in orc camps and in the hands of orc warlord champions.
 
 ### 0.2.0
 - Every famed throwing weapon, including the base game's Famed Javelins and Famed Throwing Axes, carries 1 more ammo

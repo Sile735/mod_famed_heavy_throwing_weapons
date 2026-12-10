@@ -1,5 +1,5 @@
 // Famed Heavy Throwing Weapons - preload / registration
-// Adds famed versions of three throwing weapons that the base game has no famed version of:
+// Adds famed versions of weapons that the base game has no famed version of:
 // - Famed Heavy Javelins and Famed Heavy Throwing Axes (scripts/items/weapons/named/named_heavy_*.nut), barbarian
 //   weapons: found in barbarian camps (more often than any other famed weapon there) and, rarely, in the famed stock of
 //   northern fletchers
@@ -8,16 +8,28 @@
 // They are not added to the game's general famed weapon lists, so they turn up nowhere else. With Camps and Artifacts,
 // its barbarian Sacred Grove and goblin Warrens count as barbarian and goblin camps.
 // Every famed throwing weapon also carries 1 more ammo than its plain bundle, on top of its random famed bonuses.
+// - Famed Man Splitter, Famed Berserk Chain and (with Reforged) Famed Skull Crusher (named_orc_axe_2h.nut,
+//   named_orc_flail_2h.nut, named_rf_orc_mace_2h.nut), the orcs' two-handers: woven in like the game's own famed orc
+//   axe and cleaver, i.e. in the orc camps' famed weapon list, and in the hands of orc warlord champions
 // Needs only Modern Hooks; works with or without MSU, Modular Vanilla and Reforged.
 
 ::FamedThrowing <- {
 	ID = "mod_famed_heavy_throwing_weapons",
 	Name = "Famed Heavy Throwing Weapons",
-	Version = "0.2.0",
+	Version = "0.3.0",
 
 	HeavyJavelins = "weapons/named/named_heavy_javelin",
 	HeavyThrowingAxes = "weapons/named/named_heavy_throwing_axe",
 	Bolas = "weapons/named/named_goblin_spiked_balls",
+	OrcAxe2H = "weapons/named/named_orc_axe_2h",
+	OrcFlail2H = "weapons/named/named_orc_flail_2h",
+	OrcMace2H = "weapons/named/named_rf_orc_mace_2h",	// Reforged only: its plain Skull Crusher comes from Reforged
+
+	// Orc warlord champions: the game gives half of them a famed orc axe or cleaver (the other half a famed shield).
+	// Plain warlords with a free off hand carry a two-hander half the time, so the famed weapon is swapped for a famed
+	// two-hander with this chance, picked by the weights below.
+	WarlordTwoHandedChance = 50,
+	WarlordTwoHandedWeights = { Axe = 2, Flail = 1, Mace = 1 },	// Mace only with Reforged
 
 	// Location loot: a location rolls a famed weapon from the general famed weapon list plus its own list counted twice
 	// (location.onSpawned). Each entry below is pushed this many times into the location's own list, so it ends up
@@ -142,6 +154,49 @@
 			}
 		});
 	}
+
+	// ------------------------------------------------------------ famed orc two-handers
+
+	local hasReforged = ::Hooks.hasMod("mod_reforged");
+	local orcTwoHanders = [::FamedThrowing.OrcAxe2H, ::FamedThrowing.OrcFlail2H];
+	if (hasReforged)
+		orcTwoHanders.push(::FamedThrowing.OrcMace2H);
+
+	// Orc camps, caves, fortresses, hideouts, ruins and settlements all roll their famed weapon from this one list (with
+	// the famed orc axe and cleaver once each), so each famed two-hander joins it once, like them.
+	::Const.Items.NamedOrcWeapons.extend(orcTwoHanders);
+
+	local warlordPool = [];
+	local addToPool = function( _entry, _times )
+	{
+		for (local i = 0; i < _times; i++)
+			warlordPool.push(_entry);
+	};
+	addToPool(::FamedThrowing.OrcAxe2H, ::FamedThrowing.WarlordTwoHandedWeights.Axe);
+	addToPool(::FamedThrowing.OrcFlail2H, ::FamedThrowing.WarlordTwoHandedWeights.Flail);
+	if (hasReforged)
+		addToPool(::FamedThrowing.OrcMace2H, ::FamedThrowing.WarlordTwoHandedWeights.Mace);
+
+	// A warlord champion that got a famed one-hander (makeMiniboss, before assignRandomEquipment) sometimes trades it for
+	// a famed two-hander. One with a famed shield keeps it, as in the game.
+	::FamedThrowing.HooksMod.hook("scripts/entity/tactical/enemies/orc_warlord", function(q) {
+		q.makeMiniboss = @(__original) function()
+		{
+			local ret = __original();
+			if (!ret || ::Math.rand(1, 100) > ::FamedThrowing.WarlordTwoHandedChance)
+				return ret;
+
+			local weapon = this.m.Items.getItemAtSlot(::Const.ItemSlot.Mainhand);
+			if (weapon == null || !weapon.isItemType(::Const.Items.ItemType.Named) || !weapon.isItemType(::Const.Items.ItemType.OneHanded))
+				return ret;
+			if (this.m.Items.getItemAtSlot(::Const.ItemSlot.Offhand) != null)
+				return ret;
+
+			this.m.Items.unequip(weapon);
+			this.m.Items.equip(::new("scripts/items/" + warlordPool[::Math.rand(0, warlordPool.len() - 1)]));
+			return ret;
+		}
+	});
 
 	// ------------------------------------------------------------ fletchers
 
