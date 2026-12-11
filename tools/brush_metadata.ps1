@@ -28,16 +28,21 @@ function Get-AverageColour([string]$file)
 	return "FF{0:X2}{1:X2}{2:X2}" -f [int]($r / $w), [int]($g / $w), [int]($bl / $w)
 }
 
-# Famed orc two-handers and famed heavy southern maces: drawn on a canvas grown past the vanilla sprite's frame where the famed look is bigger, so each
+# Famed orc two-handers, heavy southern maces, Spiked Impalers, Rhomphaias and Ancient Swords: drawn on a canvas grown past the vanilla sprite's frame where the famed look is bigger, so each
 # sprite is placed by the vanilla frame's left/top moved out by that growth (logged per sprite when the art was made);
-# right/bottom follow from the image size. Each also has a _bloodied version, placed the same.
+# right/bottom follow from the image size. Each melee one also has a _bloodied version, placed the same.
 # prefix -> vanilla left, top; then per look 1..3 the growth on the left and top
 $orcBounds = [ordered]@{
 	"icon_named_orc_weapon_01_0"   = @(-65, -53, @(0, 0), @(0, 0), @(11, 9))	# vanilla icon_orc_weapon_01 (Man Splitter)
 	"icon_named_orc_weapon_05_0"   = @(-32, -69, @(0, 0), @(0, 0), @(8, 6))	# vanilla icon_orc_weapon_05 (Berserk Chain)
 	"icon_named_rf_orc_mace_2h_0"  = @(-69, -61, @(6, 0), @(0, 0), @(4, 0))	# Reforged icon_rf_orc_mace_2h_01 (Skull Crusher)
 	"icon_named_heavy_southern_mace_01_0" = @(3, -51, @(3, 0), @(16, 0), @(3, 0))	# vanilla icon_heavy_southern_mace_01
+	"icon_named_goblin_crossbow_01_0" = @(-18, -69, @(0, 0), @(0, 1), @(0, 0))	# vanilla icon_goblin_crossbow_01 (Spiked Impaler)
+	"icon_named_rhomphaia_01_0" = @(-53, -55, @(2, 0), @(0, 0), @(5, 0))	# vanilla icon_rhomphaia_01
+	"icon_named_ancient_sword_01_0" = @(-2, -61, @(0, 0), @(0, 0), @(0, 0))	# vanilla icon_ancient_sword_01
 }
+# Ranged weapons have no _bloodied version
+$noBloodied = @("icon_named_goblin_crossbow_01_0")
 
 function Get-Size([string]$file)
 {
@@ -61,7 +66,8 @@ foreach ($prefix in $orcBounds.Keys)
 	for ($n = 1; $n -le 3; $n++)
 	{
 		$grow = $bd[1 + $n]
-		foreach ($suffix in @("", "_bloodied"))
+		$suffixes = @("", "_bloodied"); if ($noBloodied -contains $prefix) { $suffixes = @("") }
+		foreach ($suffix in $suffixes)
 		{
 			$id = "$prefix$n$suffix"
 			$file = Join-Path $dir "icons\$id.png"

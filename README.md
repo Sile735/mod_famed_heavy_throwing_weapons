@@ -10,6 +10,12 @@ cleaver of the base game.
 
 And the south has its own: a famed **Heavy Southern Mace**, the city-states' winged mace, gilded for a champion.
 
+The goblin Overseers keep the best for themselves: a famed **Spiked Impaler**, and now and then an Overseer champion to
+carry it.
+
+And the ancient dead guard theirs: a famed **Rhomphaia**, the long curved blade of the old empire's honor guard, and a
+famed **Ancient Sword**, the short straight sword of its legions.
+
 ## The weapons
 
 Each is the plain bundle with the usual famed improvements: like the Famed Javelins and Famed Throwing Axes of the base
@@ -48,6 +54,25 @@ rolled exactly like the Famed Winged Mace's. Named like the famed southern weapo
 Value 4000, like the Famed Winged Mace. Three looks: fluted gold-ribbed head, ribbed bulb with a star crescent, and
 flame-shaped head.
 
+### Famed Spiked Impaler
+
+The plain Spiked Impaler, with its numbers and its shot (it knocks the target back), plus two random famed improvements
+rolled exactly like the Famed Crossbow's. Named like the famed goblin weapons. Value 2800. Three looks: winched and
+skull-plated, geared with a spare-bolt quiver, and feather-hung with a winch at the stock.
+
+### Famed Rhomphaia
+
+The plain Rhomphaia, with its numbers and its skills (Slash, Split, Swing), plus two random famed improvements rolled
+exactly like a famed two-handed sword's. Named like the other famed weapons of the ancient dead. Value 3200. Three
+looks: gilded with an eagle hilt, slender with a gold-lined blade, and dark-gripped with a riveted collar and a coin tied on with rope.
+
+### Famed Ancient Sword
+
+The plain Ancient Sword, with its numbers and its skills, plus two random famed improvements rolled exactly like the
+Famed Noble Sword's and the other famed straight swords'. Named like the other famed weapons of the ancient dead.
+Value 2100. Three looks: steel hilt with an eagle guard and purple grip, gilded with laurel-etched blade, and bone grip
+with a wolf guard.
+
 ## Where to find them
 
 - **Famed Heavy Javelins** and **Famed Heavy Throwing Axes**
@@ -71,6 +96,16 @@ flame-shaped head.
   - Shared with the Famed Winged Mace: wherever the game would hand out a Famed Winged Mace (famed loot of any camp,
     any champion, the arena prize, a southern weaponsmith's famed stock), half the time it is a Famed Heavy Southern
     Mace instead. Famed maces overall are no more common than before.
+- **Famed Spiked Impaler**
+  - Goblin camps, cities, hideouts, outposts, ruins and settlements, among the famed weapons kept there (as likely as
+    the Famed Spiked Bolas).
+  - Overseer champions. In the base game an Overseer is never a champion; now one can be, as rarely as the other goblin
+    champions, and every Overseer champion carries a Famed Spiked Impaler (and fights with a few champion perks).
+- **Famed Rhomphaia** and **Famed Ancient Sword**
+  - Undead barrows, mass graves, monoliths, necropolises and vampire covens (and the Damned City of Camps and
+    Artifacts), among the famed weapons of the ancient dead kept there, each as likely as each of the game's four.
+  - Honor Guard champions, who carry one of those six famed weapons (with Reforged, its elite Honor Guard champions
+    too). They are the only champions among the ancient dead.
 
 Apart from these, they turn up nowhere else.
 
@@ -83,11 +118,16 @@ Berserk Chain dealing 60-110 damage).
 
 Safe to add to an existing savegame. Not safe to remove once one of these famed weapons exists in your campaign.
 
-The famed orc two-handers are drawn from paintings by the mod's author. The throwing weapons' art is a placeholder.
+The famed orc two-handers, the Famed Heavy Southern Mace, the Famed Spiked Impaler, the Famed Rhomphaia and the Famed
+Ancient Sword are drawn from paintings by the mod's author. The throwing weapons' art is a placeholder.
 The iron balls look of the Famed Spiked Bolas is the alternate Spiked Bolas skin from the
 **More Weapon Skins** mod (`mod_more_weapon_skins`), with the famed glow added; credit for that art goes to its author.
 
 ## Changelog
+
+### 0.5.0
+- Famed Spiked Impaler: three looks, from goblin camps and from Overseer champions, who are new (the base game has none).
+- Famed Rhomphaia and Famed Ancient Sword: three looks each, from undead locations and Honor Guard champions.
 
 ### 0.4.0
 - Famed Heavy Southern Mace: three looks, from nomad camps, nomad and gladiator champions, southern weaponsmiths, and

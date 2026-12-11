@@ -14,12 +14,17 @@
 // - Famed Heavy Southern Mace (named_heavy_southern_mace.nut): found in nomad camps, carried by nomad and gladiator
 //   champions (the game's famed southern weapon list), sold by southern weaponsmiths, and wherever the game hands out
 //   a Famed Winged Mace, half of those become a Famed Heavy Southern Mace instead, so the two share one drop rate
+// - Famed Spiked Impaler (named_goblin_crossbow.nut), the goblin Overseer's crossbow: found in goblin camps, and carried
+//   by Overseer champions (the base game has none: Overseers can now be champions, as rarely as other goblin champions)
+// - Famed Rhomphaia and Famed Ancient Sword (named_rhomphaia.nut, named_ancient_sword.nut), weapons of the ancient
+//   dead: they join the game's famed undead weapons, so they are found in undead locations and carried by Honor Guard
+//   champions, each as often as each of the game's four
 // Needs only Modern Hooks; works with or without MSU, Modular Vanilla and Reforged.
 
 ::FamedThrowing <- {
 	ID = "mod_famed_heavy_throwing_weapons",
 	Name = "Famed Heavy Throwing Weapons",
-	Version = "0.4.0",
+	Version = "0.5.0",
 
 	HeavyJavelins = "weapons/named/named_heavy_javelin",
 	HeavyThrowingAxes = "weapons/named/named_heavy_throwing_axe",
@@ -28,6 +33,9 @@
 	OrcFlail2H = "weapons/named/named_orc_flail_2h",
 	OrcMace2H = "weapons/named/named_rf_orc_mace_2h",
 	SouthernMace = "weapons/named/named_heavy_southern_mace",
+	Impaler = "weapons/named/named_goblin_crossbow",
+	Rhomphaia = "weapons/named/named_rhomphaia",
+	AncientSword = "weapons/named/named_ancient_sword",
 	WingedMace = "weapons/named/named_mace",
 
 	// Wherever the game hands out a Famed Winged Mace from its general lists (location loot, champions, the arena
@@ -56,6 +64,11 @@
 	// 2 x this many times in the pool, where each famed barbarian weapon is there 2 times.
 	BarbarianCampWeight = 2,		// each famed heavy bundle: twice as likely as any other famed barbarian weapon
 	GoblinCampWeight = 2,			// the famed bolas
+	ImpalerCampWeight = 2,			// the famed Spiked Impaler
+
+	// Chance (%) that an Overseer spawns as a champion, as for the other goblin champions (their Variant in the spawn
+	// list); the game adds its usual champion bonuses (lairs, later days) on top.
+	OverseerChampionChance = 1,
 
 	// Northern fletchers roll each famed ranged weapon into their stock with a 30% chance (fletcher_building).
 	// The famed heavy bundles join that roll with this chance each.
@@ -171,6 +184,7 @@
 			{
 				__original();
 				::FamedThrowing.addToLocationList(this, [::FamedThrowing.Bolas], ::FamedThrowing.GoblinCampWeight);
+				::FamedThrowing.addToLocationList(this, [::FamedThrowing.Impaler], ::FamedThrowing.ImpalerCampWeight);
 			}
 		});
 	}
@@ -328,6 +342,56 @@
 					list.push({ R = 99, P = 2.0, S = famed });
 			}
 			return list;
+		}
+	});
+
+	// ------------------------------------------------------------ famed Rhomphaia and Ancient Sword
+
+	// One list feeds both: every undead location (barrows, graves, monoliths, necropolises, covens, and Camps and
+	// Artifacts' Damned City) takes it as its famed weapon list, and an Honor Guard champion (also Reforged's elite one)
+	// picks its famed weapon from it. They hold the list itself, not a copy, so adding to it here reaches them all.
+	// (Only Honor Guards become champions among the ancient dead; the others who carry ancient swords never do.)
+	foreach (entry in [::FamedThrowing.Rhomphaia, ::FamedThrowing.AncientSword])
+	{
+		if (::Const.Items.NamedUndeadWeapons.find(entry) == null)
+			::Const.Items.NamedUndeadWeapons.push(entry);
+	}
+
+	// ------------------------------------------------------------ Overseer champions (famed Spiked Impaler)
+
+	// The game never makes an Overseer a champion (its spawn entry has Variant 0, and goblin_leader has no makeMiniboss
+	// of its own). Give the entry the other goblin champions' chance, unless another mod already set one.
+	if ("GoblinOverseer" in ::Const.World.Spawn.Troops && ::Const.World.Spawn.Troops.GoblinOverseer.Variant == 0)
+		::Const.World.Spawn.Troops.GoblinOverseer.Variant = ::FamedThrowing.OverseerChampionChance;
+
+	::FamedThrowing.HooksMod.hook("scripts/entity/tactical/enemies/goblin_leader", function(q) {
+		// Champion: the champion marker and perks, like the other goblin champions
+		q.makeMiniboss = @(__original) function()
+		{
+			if (!__original())
+				return false;
+			this.getSprite("miniboss").setBrush("bust_miniboss");
+			foreach (perk in ["perk_dodge", "perk_relentless", "perk_fast_adaption", "perk_head_hunter"])
+			{
+				if (!this.m.Skills.hasSkill("perk." + perk.slice(5)))
+					this.m.Skills.add(::new("scripts/skills/perks/" + perk));
+			}
+			return true;
+		}
+
+		// assignRandomEquipment (after makeMiniboss) always hands an Overseer the plain Impaler: a champion gets the
+		// famed one instead.
+		q.assignRandomEquipment = @(__original) function()
+		{
+			__original();
+			if (!this.m.IsMiniboss)
+				return;
+			local main = this.m.Items.getItemAtSlot(::Const.ItemSlot.Mainhand);
+			if (main != null && main.getID() != "weapon.goblin_crossbow")
+				return;
+			if (main != null)
+				this.m.Items.unequip(main);
+			this.m.Items.equip(::new("scripts/items/" + ::FamedThrowing.Impaler));
 		}
 	});
 
