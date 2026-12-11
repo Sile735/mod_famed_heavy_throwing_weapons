@@ -47,6 +47,6 @@
 	<sprite id="icon_named_ancient_sword_01_02_bloodied" offsetY="35" ic="FF57483C" width="130" height="142" img="icons\icon_named_ancient_sword_01_02_bloodied.png" left="-2" right="46" top="-61" bottom="9" />
 	<sprite id="icon_named_ancient_sword_01_03" offsetY="35" ic="FF60554B" width="130" height="142" img="icons\icon_named_ancient_sword_01_03.png" left="-2" right="46" top="-61" bottom="9" />
 	<sprite id="icon_named_ancient_sword_01_03_bloodied" offsetY="35" ic="FF5C4E45" width="130" height="142" img="icons\icon_named_ancient_sword_01_03_bloodied.png" left="-2" right="46" top="-61" bottom="9" />
-	<sprite id="icon_named_rf_great_khopesh_01_01" offsetY="35" ic="FF594536" width="138" height="142" img="icons\icon_named_rf_great_khopesh_01_01.png" left="-64" right="19" top="-64" bottom="62" />
-	<sprite id="icon_named_rf_great_khopesh_01_01_bloodied" offsetY="35" ic="FF564133" width="138" height="142" img="icons\icon_named_rf_great_khopesh_01_01_bloodied.png" left="-64" right="19" top="-64" bottom="62" />
+	<sprite id="icon_named_rf_great_khopesh_01_01" offsetY="35" ic="FF665340" width="140" height="142" img="icons\icon_named_rf_great_khopesh_01_01.png" left="-65" right="21" top="-64" bottom="62" />
+	<sprite id="icon_named_rf_great_khopesh_01_01_bloodied" offsetY="35" ic="FF5F4837" width="140" height="142" img="icons\icon_named_rf_great_khopesh_01_01_bloodied.png" left="-65" right="21" top="-64" bottom="62" />
 </brush>

@@ -78,8 +78,8 @@ with a wolf guard.
 
 Reforged's Great Khopesh, the Necrosavant Lord's two-handed cleaver, with its numbers and its skills, plus two random
 famed improvements rolled exactly like the other famed great cleavers' (the Famed Crypt Cleaver, Reforged's Famed
-Kriegsmesser). Named like the famed cleavers of the ancient dead. Value 4500. One look so far: a hooked blade inlaid with
-bronze, and a guard set with a red stone.
+Kriegsmesser). Named like the famed cleavers of the ancient dead. Value 4500. One look so far: a deep sickle hook edged in
+bronze, with a crescent guard and a cord-wrapped grip.
 
 ## Where to find them
 
@@ -136,6 +136,9 @@ The iron balls look of the Famed Spiked Bolas is the alternate Spiked Bolas skin
 **More Weapon Skins** mod (`mod_more_weapon_skins`), with the famed glow added; credit for that art goes to its author.
 
 ## Changelog
+
+### 0.6.1
+- Famed Great Khopesh: new look, a deep sickle hook with a crescent guard.
 
 ### 0.6.0
 - Famed Great Khopesh (Reforged only): one look, carried by Necrosavant Lord champions and found in vampire covens.
