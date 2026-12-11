@@ -27,7 +27,7 @@ better accuracy and less fatigue per throw. Each carries a famed name and comes 
 |---|---|---|---|
 | **Famed Heavy Javelins** | raven-fletched, bone-tipped, chieftain's (barbed iron heads, wolf pelt grip, bear claws) | the famed barbarian weapons ("Warlord's Stakes", "Throwing Spears of the North", ...) | 2100 |
 | **Famed Heavy Throwing Axes** | blood-dipped, bone-hafted, feathered | the famed barbarian weapons | 2100 |
-| **Famed Spiked Bolas** | iron balls (three smooth weights), caged stones (two), nailed (four) | the famed goblin weapons ("Cruel Tanglers", ...) | 1400 |
+| **Famed Spiked Bolas** | stitched leather (three weights), rope-caged stones (two), spiked iron on chains (four) | the famed goblin weapons ("Cruel Tanglers", ...) | 1400 |
 
 *Famed Heavy Javelins*
 
@@ -164,12 +164,16 @@ Berserk Chain dealing 60-110 damage).
 Safe to add to an existing savegame. Not safe to remove once one of these famed weapons exists in your campaign.
 
 The famed orc two-handers, the Famed Heavy Southern Mace, the Famed Spiked Impaler, the Famed Rhomphaia, the Famed
-Ancient Sword and the Famed Great Khopesh are drawn from paintings by the mod's author. The throwing weapons' art is a
-placeholder.
-The iron balls look of the Famed Spiked Bolas is the alternate Spiked Bolas skin from the
-**More Weapon Skins** mod (`mod_more_weapon_skins`), with the famed glow added; credit for that art goes to its author.
+Ancient Sword and the Famed Great Khopesh are drawn from paintings by the mod's author, and so are the throwing
+weapons' inventory pictures and the Famed Spiked Bolas in hand. The Famed Heavy Javelins and Famed Heavy Throwing Axes
+in hand are still placeholder art.
 
 ## Changelog
+
+### 0.6.2
+- Famed Heavy Javelins and Famed Heavy Throwing Axes: repainted inventory pictures, same three looks each.
+- Famed Spiked Bolas: repainted, in the inventory and in hand. The iron balls look is now stitched leather weights
+  (it no longer uses the More Weapon Skins art), and the nailed look is now spiked iron balls on chains.
 
 ### 0.6.1
 - Famed Great Khopesh: new look, a deep sickle hook with a crescent guard.
