@@ -8,6 +8,8 @@ The orcs get theirs too: famed versions of their great two-handers, the **Man Sp
 (with Reforged) the **Skull Crusher**, carried by warlord champions and hoarded in orc camps like the famed orc axe and
 cleaver of the base game.
 
+And the south has its own: a famed **Heavy Southern Mace**, the city-states' winged mace, gilded for a champion.
+
 ## The weapons
 
 Each is the plain bundle with the usual famed improvements: like the Famed Javelins and Famed Throwing Axes of the base
@@ -39,6 +41,13 @@ any other famed weapon (Famed Greataxe, Famed Two-Handed Flail, ...). Too heavy 
 
 Each comes in one of three looks.
 
+### Famed Heavy Southern Mace
+
+The plain Heavy Southern Mace, with its numbers and its skills (Bash, Knock Out), plus two random famed improvements
+rolled exactly like the Famed Winged Mace's. Named like the famed southern weapons.
+Value 4000, like the Famed Winged Mace. Three looks: fluted gold-ribbed head, ribbed bulb with a star crescent, and
+flame-shaped head.
+
 ## Where to find them
 
 - **Famed Heavy Javelins** and **Famed Heavy Throwing Axes**
@@ -54,7 +63,16 @@ Each comes in one of three looks.
   - Orc warlord champions: half of them carry a famed weapon (the other half a famed shield), as in the base game; half
     of those now swing a famed two-hander instead of a famed axe or cleaver (Man Splitter twice as often as the others).
 
-They turn up nowhere else: not in other camps, contract rewards, weaponsmiths or southern shops.
+- **Famed Heavy Southern Mace**
+  - Nomad camps, ruins, tents and tent cities: it becomes the nomads' own famed weapon, just as likely there as a famed
+    orc weapon in an orc camp.
+  - Nomad champions (the nomad leaders, who also carry the plain one) and gladiator champions, among the other famed
+    southern weapons.
+  - Shared with the Famed Winged Mace: wherever the game would hand out a Famed Winged Mace (famed loot of any camp,
+    any champion, the arena prize, a southern weaponsmith's famed stock), half the time it is a Famed Heavy Southern
+    Mace instead. Famed maces overall are no more common than before.
+
+Apart from these, they turn up nowhere else.
 
 ## Compatibility
 
@@ -70,6 +88,10 @@ The iron balls look of the Famed Spiked Bolas is the alternate Spiked Bolas skin
 **More Weapon Skins** mod (`mod_more_weapon_skins`), with the famed glow added; credit for that art goes to its author.
 
 ## Changelog
+
+### 0.4.0
+- Famed Heavy Southern Mace: three looks, from nomad camps, nomad and gladiator champions, southern weaponsmiths, and
+  half of all Famed Winged Maces the game hands out.
 
 ### 0.3.0
 - Famed Man Splitter, Famed Berserk Chain and (with Reforged) Famed Skull Crusher: the orcs' two-handers, three looks

@@ -11,19 +11,39 @@
 // - Famed Man Splitter, Famed Berserk Chain and (with Reforged) Famed Skull Crusher (named_orc_axe_2h.nut,
 //   named_orc_flail_2h.nut, named_rf_orc_mace_2h.nut), the orcs' two-handers: woven in like the game's own famed orc
 //   axe and cleaver, i.e. in the orc camps' famed weapon list, and in the hands of orc warlord champions
+// - Famed Heavy Southern Mace (named_heavy_southern_mace.nut): found in nomad camps, carried by nomad and gladiator
+//   champions (the game's famed southern weapon list), sold by southern weaponsmiths, and wherever the game hands out
+//   a Famed Winged Mace, half of those become a Famed Heavy Southern Mace instead, so the two share one drop rate
 // Needs only Modern Hooks; works with or without MSU, Modular Vanilla and Reforged.
 
 ::FamedThrowing <- {
 	ID = "mod_famed_heavy_throwing_weapons",
 	Name = "Famed Heavy Throwing Weapons",
-	Version = "0.3.0",
+	Version = "0.4.0",
 
 	HeavyJavelins = "weapons/named/named_heavy_javelin",
 	HeavyThrowingAxes = "weapons/named/named_heavy_throwing_axe",
 	Bolas = "weapons/named/named_goblin_spiked_balls",
 	OrcAxe2H = "weapons/named/named_orc_axe_2h",
 	OrcFlail2H = "weapons/named/named_orc_flail_2h",
-	OrcMace2H = "weapons/named/named_rf_orc_mace_2h",	// Reforged only: its plain Skull Crusher comes from Reforged
+	OrcMace2H = "weapons/named/named_rf_orc_mace_2h",
+	SouthernMace = "weapons/named/named_heavy_southern_mace",
+	WingedMace = "weapons/named/named_mace",
+
+	// Wherever the game hands out a Famed Winged Mace from its general lists (location loot, champions, the arena
+	// prize, southern weaponsmiths' famed stock), it becomes a Famed Heavy Southern Mace instead with this chance:
+	// the two share the winged mace's drop rate, so famed maces overall are no more common than before.
+	SouthernMaceShare = 50,
+	// Nomad camps have no famed weapon list of their own in the game; this mace becomes theirs (each entry counts
+	// twice in a location's famed roll, like the famed orc weapons in orc camps)
+	NomadCampWeight = 1,
+	NomadLocations = [
+		"scripts/entity/world/locations/nomad_hidden_camp_location",
+		"scripts/entity/world/locations/nomad_ruins_location",
+		"scripts/entity/world/locations/nomad_tent_city_location",
+		"scripts/entity/world/locations/nomad_tents_location"
+	],
+	CampsAndArtifactsNomad = "scripts/entity/world/locations/nomad_heretic_location",	// Reforged only: its plain Skull Crusher comes from Reforged
 
 	// Orc warlord champions: the game gives half of them a famed orc axe or cleaver (the other half a famed shield).
 	// Plain warlords with a free off hand carry a two-hander half the time, so the famed weapon is swapped for a famed
@@ -195,6 +215,98 @@
 			this.m.Items.unequip(weapon);
 			this.m.Items.equip(::new("scripts/items/" + warlordPool[::Math.rand(0, warlordPool.len() - 1)]));
 			return ret;
+		}
+	});
+
+	// ------------------------------------------------------------ famed heavy southern mace
+
+	// Nomad and gladiator champions pick from the famed southern melee list (nomad leaders are the nomads who carry
+	// the plain heavy southern mace); the southern list is also every southern famed weapon
+	::Const.Items.NamedSouthernMeleeWeapons.push(::FamedThrowing.SouthernMace);
+	::Const.Items.NamedSouthernWeapons.push(::FamedThrowing.SouthernMace);
+
+	local nomadLocations = clone ::FamedThrowing.NomadLocations;
+	if (::Hooks.hasMod(::FamedThrowing.CampsAndArtifactsID))
+		nomadLocations.push(::FamedThrowing.CampsAndArtifactsNomad);
+	foreach (script in nomadLocations)
+	{
+		::FamedThrowing.HooksMod.hook(script, function(q) {
+			q.create = @(__original) function()
+			{
+				__original();
+				::FamedThrowing.addToLocationList(this, [::FamedThrowing.SouthernMace], ::FamedThrowing.NomadCampWeight);
+			}
+		});
+	}
+
+	// The share: a Famed Winged Mace about to be handed out becomes a Famed Heavy Southern Mace with this chance
+	local southernShare = @() ::Math.rand(1, 100) <= ::FamedThrowing.SouthernMaceShare;
+	local isWingedMace = @( _item ) _item != null && _item.getID() == "weapon.named_mace";
+
+	// Location loot: rolled once when the location appears (location.onSpawned)
+	::FamedThrowing.HooksMod.hook("scripts/entity/world/location", function(q) {
+		q.onSpawned = @(__original) function()
+		{
+			__original();
+			if (this.m.Loot == null)
+				return;
+			foreach (item in clone this.m.Loot.getItems())
+			{
+				if (isWingedMace(item) && southernShare())
+				{
+					this.m.Loot.remove(item);
+					this.m.Loot.add(::new("scripts/items/" + ::FamedThrowing.SouthernMace));
+				}
+			}
+		}
+	});
+
+	// Champions: famed weapons are handed out by makeMiniboss, then assignRandomEquipment (both in setupEntity)
+	::FamedThrowing.HooksMod.hook("scripts/entity/tactical/tactical_entity_manager", function(q) {
+		q.setupEntity = @(__original) function( _e, _t )
+		{
+			local ret = __original(_e, _t);
+			if (!_e.m.IsMiniboss)
+				return ret;
+			local items = _e.getItems();
+			local weapon = items.getItemAtSlot(::Const.ItemSlot.Mainhand);
+			if (isWingedMace(weapon) && southernShare())
+			{
+				items.unequip(weapon);
+				items.equip(::new("scripts/items/" + ::FamedThrowing.SouthernMace));
+			}
+			return ret;
+		}
+	});
+
+	// Arena: the tournament's prize is rolled from the general famed lists when the contract starts
+	::FamedThrowing.HooksMod.hook("scripts/contracts/contracts/arena_tournament_contract", function(q) {
+		q.start = @(__original) function()
+		{
+			__original();
+			local winged = ::new("scripts/items/" + ::FamedThrowing.WingedMace);
+			if (this.m.Flags.get("PrizeScript") != winged.ClassNameHash || !southernShare())
+				return;
+			local prize = ::new("scripts/items/" + ::FamedThrowing.SouthernMace);
+			this.m.Flags.set("PrizeName", prize.createRandomName());
+			this.m.Flags.set("PrizeScript", prize.ClassNameHash);
+		}
+	});
+
+	// Southern weaponsmiths: their famed stock rolls each famed melee weapon (30% each) and passes the list through
+	// the settlement before filling the shelves; a southern smith's Famed Winged Mace is shared the same way
+	::FamedThrowing.HooksMod.hook("scripts/entity/world/settlement", function(q) {
+		q.onUpdateShopList = @(__original) function( _id, _list )
+		{
+			if (_id == "building.weaponsmith_oriental")
+			{
+				foreach (entry in _list)
+				{
+					if (("S" in entry) && entry.S == ::FamedThrowing.WingedMace && southernShare())
+						entry.S = ::FamedThrowing.SouthernMace;
+				}
+			}
+			return __original(_id, _list);
 		}
 	});
 

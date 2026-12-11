@@ -28,7 +28,7 @@ function Get-AverageColour([string]$file)
 	return "FF{0:X2}{1:X2}{2:X2}" -f [int]($r / $w), [int]($g / $w), [int]($bl / $w)
 }
 
-# Famed orc two-handers: drawn on a canvas grown past the vanilla sprite's frame where the famed look is bigger, so each
+# Famed orc two-handers and famed heavy southern maces: drawn on a canvas grown past the vanilla sprite's frame where the famed look is bigger, so each
 # sprite is placed by the vanilla frame's left/top moved out by that growth (logged per sprite when the art was made);
 # right/bottom follow from the image size. Each also has a _bloodied version, placed the same.
 # prefix -> vanilla left, top; then per look 1..3 the growth on the left and top
@@ -36,6 +36,7 @@ $orcBounds = [ordered]@{
 	"icon_named_orc_weapon_01_0"   = @(-65, -53, @(0, 0), @(0, 0), @(11, 9))	# vanilla icon_orc_weapon_01 (Man Splitter)
 	"icon_named_orc_weapon_05_0"   = @(-32, -69, @(0, 0), @(0, 0), @(8, 6))	# vanilla icon_orc_weapon_05 (Berserk Chain)
 	"icon_named_rf_orc_mace_2h_0"  = @(-69, -61, @(6, 0), @(0, 0), @(4, 0))	# Reforged icon_rf_orc_mace_2h_01 (Skull Crusher)
+	"icon_named_heavy_southern_mace_01_0" = @(3, -51, @(3, 0), @(16, 0), @(3, 0))	# vanilla icon_heavy_southern_mace_01
 }
 
 function Get-Size([string]$file)
