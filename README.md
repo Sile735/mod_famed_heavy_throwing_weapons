@@ -14,7 +14,8 @@ The goblin Overseers keep the best for themselves: a famed **Spiked Impaler**, a
 carry it.
 
 And the ancient dead guard theirs: a famed **Rhomphaia**, the long curved blade of the old empire's honor guard, and a
-famed **Ancient Sword**, the short straight sword of its legions.
+famed **Ancient Sword**, the short straight sword of its legions. With Reforged, the Necrosavant Lords keep a famed
+**Great Khopesh**.
 
 ## The weapons
 
@@ -73,6 +74,13 @@ Famed Noble Sword's and the other famed straight swords'. Named like the other f
 Value 2100. Three looks: steel hilt with an eagle guard and purple grip, gilded with laurel-etched blade, and bone grip
 with a wolf guard.
 
+### Famed Great Khopesh (Reforged only)
+
+Reforged's Great Khopesh, the Necrosavant Lord's two-handed cleaver, with its numbers and its skills, plus two random
+famed improvements rolled exactly like the other famed great cleavers' (the Famed Crypt Cleaver, Reforged's Famed
+Kriegsmesser). Named like the famed cleavers of the ancient dead. Value 4500. One look so far: a hooked blade inlaid with
+bronze, and a guard set with a red stone.
+
 ## Where to find them
 
 - **Famed Heavy Javelins** and **Famed Heavy Throwing Axes**
@@ -105,7 +113,10 @@ with a wolf guard.
   - Undead barrows, mass graves, monoliths, necropolises and vampire covens (and the Damned City of Camps and
     Artifacts), among the famed weapons of the ancient dead kept there, each as likely as each of the game's four.
   - Honor Guard champions, who carry one of those six famed weapons (with Reforged, its elite Honor Guard champions
-    too). They are the only champions among the ancient dead.
+    too). Among the skeletons, they are the only champions.
+- **Famed Great Khopesh** (Reforged only)
+  - Necrosavant Lord champions carry it, in place of the famed Crypt Cleaver Reforged gives them.
+  - Vampire covens, among the famed weapons of the ancient dead kept there, twice as likely as each of the others.
 
 Apart from these, they turn up nowhere else.
 
@@ -118,12 +129,16 @@ Berserk Chain dealing 60-110 damage).
 
 Safe to add to an existing savegame. Not safe to remove once one of these famed weapons exists in your campaign.
 
-The famed orc two-handers, the Famed Heavy Southern Mace, the Famed Spiked Impaler, the Famed Rhomphaia and the Famed
-Ancient Sword are drawn from paintings by the mod's author. The throwing weapons' art is a placeholder.
+The famed orc two-handers, the Famed Heavy Southern Mace, the Famed Spiked Impaler, the Famed Rhomphaia, the Famed
+Ancient Sword and the Famed Great Khopesh are drawn from paintings by the mod's author. The throwing weapons' art is a
+placeholder.
 The iron balls look of the Famed Spiked Bolas is the alternate Spiked Bolas skin from the
 **More Weapon Skins** mod (`mod_more_weapon_skins`), with the famed glow added; credit for that art goes to its author.
 
 ## Changelog
+
+### 0.6.0
+- Famed Great Khopesh (Reforged only): one look, carried by Necrosavant Lord champions and found in vampire covens.
 
 ### 0.5.0
 - Famed Spiked Impaler: three looks, from goblin camps and from Overseer champions, who are new (the base game has none).

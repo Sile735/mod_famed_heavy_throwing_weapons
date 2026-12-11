@@ -19,12 +19,14 @@
 // - Famed Rhomphaia and Famed Ancient Sword (named_rhomphaia.nut, named_ancient_sword.nut), weapons of the ancient
 //   dead: they join the game's famed undead weapons, so they are found in undead locations and carried by Honor Guard
 //   champions, each as often as each of the game's four
+// - Famed Great Khopesh (named_rf_great_khopesh.nut), with Reforged only: the Necrosavant Lord's great cleaver, carried
+//   by Necrosavant Lord champions (in place of the famed Crypt Cleaver Reforged gives them) and found in vampire covens
 // Needs only Modern Hooks; works with or without MSU, Modular Vanilla and Reforged.
 
 ::FamedThrowing <- {
 	ID = "mod_famed_heavy_throwing_weapons",
 	Name = "Famed Heavy Throwing Weapons",
-	Version = "0.5.0",
+	Version = "0.6.0",
 
 	HeavyJavelins = "weapons/named/named_heavy_javelin",
 	HeavyThrowingAxes = "weapons/named/named_heavy_throwing_axe",
@@ -36,6 +38,7 @@
 	Impaler = "weapons/named/named_goblin_crossbow",
 	Rhomphaia = "weapons/named/named_rhomphaia",
 	AncientSword = "weapons/named/named_ancient_sword",
+	GreatKhopesh = "weapons/named/named_rf_great_khopesh",
 	WingedMace = "weapons/named/named_mace",
 
 	// Wherever the game hands out a Famed Winged Mace from its general lists (location loot, champions, the arena
@@ -65,6 +68,7 @@
 	BarbarianCampWeight = 2,		// each famed heavy bundle: twice as likely as any other famed barbarian weapon
 	GoblinCampWeight = 2,			// the famed bolas
 	ImpalerCampWeight = 2,			// the famed Spiked Impaler
+	CovenKhopeshWeight = 2,			// the famed Great Khopesh in vampire covens (each famed undead weapon is there once)
 
 	// Chance (%) that an Overseer spawns as a champion, as for the other goblin champions (their Variant in the spawn
 	// list); the game adds its usual champion bonuses (lairs, later days) on top.
@@ -355,6 +359,34 @@
 	{
 		if (::Const.Items.NamedUndeadWeapons.find(entry) == null)
 			::Const.Items.NamedUndeadWeapons.push(entry);
+	}
+
+	// ------------------------------------------------------------ famed Great Khopesh (Reforged)
+
+	// The Great Khopesh is Reforged's, wielded by its Necrosavant Lords (elite vampires, champions 5% of the time).
+	if (::Hooks.hasMod("mod_reforged"))
+	{
+		// Vampire covens: their famed weapon list is the shared undead one, so it gets its own copy with the khopesh
+		::FamedThrowing.HooksMod.hook("scripts/entity/world/locations/undead_vampire_coven_location", function(q) {
+			q.create = @(__original) function()
+			{
+				__original();
+				::FamedThrowing.addToLocationList(this, [::FamedThrowing.GreatKhopesh], ::FamedThrowing.CovenKhopeshWeight);
+			}
+		});
+
+		// Necrosavant Lord champions: Reforged arms them with a famed Crypt Cleaver; that is taken away and they carry
+		// their own weapon's famed version instead
+		::FamedThrowing.HooksMod.hook("scripts/entity/tactical/enemies/rf_vampire_lord", function(q) {
+			q.makeMiniboss = @(__original) function()
+			{
+				if (!__original()) return false;
+				local old = this.m.Items.getItemAtSlot(::Const.ItemSlot.Mainhand);
+				if (old != null) this.m.Items.unequip(old);
+				this.m.Items.equip(::new("scripts/items/" + ::FamedThrowing.GreatKhopesh));
+				return true;
+			}
+		});
 	}
 
 	// ------------------------------------------------------------ Overseer champions (famed Spiked Impaler)
