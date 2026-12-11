@@ -29,6 +29,18 @@ better accuracy and less fatigue per throw. Each carries a famed name and comes 
 | **Famed Heavy Throwing Axes** | blood-dipped, bone-hafted, feathered | the famed barbarian weapons | 2100 |
 | **Famed Spiked Bolas** | iron balls (three smooth weights), caged stones (two), nailed (four) | the famed goblin weapons ("Cruel Tanglers", ...) | 1400 |
 
+*Famed Heavy Javelins*
+
+![Famed Heavy Javelins](docs/images/famed_heavy_javelins.png)
+
+*Famed Heavy Throwing Axes*
+
+![Famed Heavy Throwing Axes](docs/images/famed_heavy_throwing_axes.png)
+
+*Famed Spiked Bolas*
+
+![Famed Spiked Bolas](docs/images/famed_spiked_bolas.png)
+
 **Every famed throwing weapon carries 1 more ammo than its plain bundle**: these three and the base game's Famed
 Javelins and Famed Throwing Axes alike (and those of other mods). The random ammo bonus, when rolled, comes on top.
 Famed throwing weapons already in your campaign keep the ammo they have.
@@ -48,6 +60,18 @@ any other famed weapon (Famed Greataxe, Famed Two-Handed Flail, ...). Too heavy 
 
 Each comes in one of three looks.
 
+*Famed Man Splitter*
+
+![Famed Man Splitter](docs/images/famed_man_splitter.png)
+
+*Famed Berserk Chain*
+
+![Famed Berserk Chain](docs/images/famed_berserk_chain.png)
+
+*Famed Skull Crusher*
+
+![Famed Skull Crusher](docs/images/famed_skull_crusher.png)
+
 ### Famed Heavy Southern Mace
 
 The plain Heavy Southern Mace, with its numbers and its skills (Bash, Knock Out), plus two random famed improvements
@@ -55,17 +79,23 @@ rolled exactly like the Famed Winged Mace's. Named like the famed southern weapo
 Value 4000, like the Famed Winged Mace. Three looks: fluted gold-ribbed head, ribbed bulb with a star crescent, and
 flame-shaped head.
 
+![Famed Heavy Southern Mace](docs/images/famed_heavy_southern_mace.png)
+
 ### Famed Spiked Impaler
 
 The plain Spiked Impaler, with its numbers and its shot (it knocks the target back), plus two random famed improvements
 rolled exactly like the Famed Crossbow's. Named like the famed goblin weapons. Value 2800. Three looks: winched and
 skull-plated, geared with a spare-bolt quiver, and feather-hung with a winch at the stock.
 
+![Famed Spiked Impaler](docs/images/famed_spiked_impaler.png)
+
 ### Famed Rhomphaia
 
 The plain Rhomphaia, with its numbers and its skills (Slash, Split, Swing), plus two random famed improvements rolled
 exactly like a famed two-handed sword's. Named like the other famed weapons of the ancient dead. Value 3200. Three
 looks: gilded with an eagle hilt, slender with a gold-lined blade, and dark-gripped with a riveted collar and a coin tied on with rope.
+
+![Famed Rhomphaia](docs/images/famed_rhomphaia.png)
 
 ### Famed Ancient Sword
 
@@ -74,12 +104,16 @@ Famed Noble Sword's and the other famed straight swords'. Named like the other f
 Value 2100. Three looks: steel hilt with an eagle guard and purple grip, gilded with laurel-etched blade, and bone grip
 with a wolf guard.
 
+![Famed Ancient Sword](docs/images/famed_ancient_sword.png)
+
 ### Famed Great Khopesh (Reforged only)
 
 Reforged's Great Khopesh, the Necrosavant Lord's two-handed cleaver, with its numbers and its skills, plus two random
 famed improvements rolled exactly like the other famed great cleavers' (the Famed Crypt Cleaver, Reforged's Famed
 Kriegsmesser). Named like the famed cleavers of the ancient dead. Value 4500. One look so far: a deep sickle hook edged in
 bronze, with a crescent guard and a cord-wrapped grip.
+
+![Famed Great Khopesh](docs/images/famed_great_khopesh.png)
 
 ## Where to find them
 
